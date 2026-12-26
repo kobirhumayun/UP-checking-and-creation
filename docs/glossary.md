@@ -13,4 +13,4 @@ Items marked **[confirm]** are inferred from the code and not yet confirmed by t
 | UP Issuing Status | Workbook listing the LCs that belong to each UP |
 | PI | Proforma invoice; fabric details come from `PIReport.xlsx` |
 | DEDO | The authority's standard chemical consumption rates, coded in `dedo_consumption.bas` **[confirm]** |
-| Deem / Direct | Deemed export / direct export, used in the performance reports |
+| Deem / Direct | Deemed export / direct export, used in the performance reports. A UP is Direct when its first LC is garments or has an IP or EXP, otherwise Deem |

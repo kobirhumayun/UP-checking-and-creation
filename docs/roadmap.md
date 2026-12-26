@@ -13,12 +13,12 @@ refactor the whole codebase safely, without changing any result it produces toda
 
 | Phase | State |
 |---|---|
-| 1. Documentation | First draft written, pull request #10 |
+| 1. Documentation | First draft done, in pull request #10 |
 | 2. Business logic review | Not started |
 | 3. Regression tests | Not started |
 | 4. Refactoring | Not started |
 
-**Next step:** merge pull request #10, then start phase 2, topic 1.
+**Next step:** once pull request #10 is merged, start phase 2, topic 1.
 
 ## Phases
 

@@ -27,10 +27,17 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
   0.01 or less are dropped, but each group keeps at least one row.
 - Groups come from the **previous UP's** clause 8. A group that is not there is not added
   automatically **[confirm how new groups are first entered]**.
-- Local cotton yarn is matched to the BTB LC. If Mushaks do not cover the LC, a "Mushak Pending" row
-  holds the difference. If they exceed it, the macro stops.
-- A UP is treated as **garments** when its first LC has `GarmentsQty` above 0. It then uses only the
-  Bills of Entry assigned to its UDs, and normal fabric yarn is not consumed.
+- The yarn type of an existing row (garments, cotton, polyester, spandex) is read from the **cell
+  comment** on its "used in this UP" quantity, and only then from Import Performance. Comments are
+  data here: do not clear them.
+- Local cotton yarn is matched to the BTB LC in UP Issuing Status, unless its cell in column 20 has
+  the comment "B2B not use in UP".
+- In a fabric UP, when Mushak and LC quantities differ by 0.1 kg or more, a "Mushak Pending" row holds
+  the shortfall; if the Mushaks exceed the LC in quantity or value, the macro stops. When quantities
+  match within 0.1 kg, a value difference is not checked **[confirm]**.
+- A UP is treated as **garments** when its first LC has `GarmentsQty` above 0. Its cotton then comes
+  only from the Mushaks of its BTB LCs, without the pending or excess check, and imported yarn only
+  from the Bills of Entry assigned to its UDs. Fabric yarn balances are carried forward unused.
 - Bills of Entry with "garments" in their cell comment are kept out of normal allocation.
 
 **Yarn and fabric** (`yarnConsumption`)
@@ -39,9 +46,12 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
   to the last line of the file.
 - Yarn percentages are grouped as cotton, polyester or spandex and must total exactly 100. Tencel,
   viscose and rayon count as polyester here.
+- Yarn weight per yard in kg = weight (oz/yd2) x width (inch) / 36 / 16 / 2.2046, written to the
+  sheet as formulas.
 - The process (black, indigo, topping/bottoming, mercerised, over-dyed, coated, PFD, ECRU) is
   detected by text patterns in the PI colour and finish. Black plus indigo, or bi-colour, counts as
-  topping/bottoming. Over-dyeing implies mercerisation.
+  topping/bottoming. Over-dyeing implies mercerisation. A fabric with no recognised colour is counted
+  as both PFD and ECRU **[confirm]**.
 
 **Chemicals** (`dedo_consumption`)
 

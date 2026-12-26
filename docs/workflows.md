@@ -23,7 +23,7 @@ carries into the next.
 | Macro | Purpose |
 |---|---|
 | `main.checkUpWithIpExpUdMlc` | Check the open UP against the sources and the previous UP; results go to a new sheet |
-| `main.updateAfterUpClause8` | Refill clauses 9, 11, 12a, 12b, 13, 14 after clause 8 was edited by hand |
+| `main.updateAfterUpClause8` | Refill clauses 9, 11, 12a, 12b, 13, 14 after clause 8 was edited by hand. Needs the previous UP file for clause 9 |
 | `main.totalPeriodBillOfEntryOrMushkUsedCalculationAndPutToImportPerformanceWithJson` | Sum usage over selected UPs and write it to the open Import Performance workbook |
 | `readUp.saveUpDataAsJson` | Export selected UPs to JSON, the input of all reports |
 | `readUp.loadUpDataFromJsonAndWriteToSheetAsUptoVerify` | Write one UP from JSON to a sheet for checking |
@@ -43,4 +43,14 @@ carries into the next.
 | `Import Yarn Use Details For UD of <period>.xlsx` | Bills of Entry assigned to garments UDs |
 | `PIReport.xlsx` | Fabric weight, width, colour, finish, composition, quantity |
 | `json-used-percentage-specific-raw-materials/used-percentage-specific-raw-materials.json` | Percentage of each DEDO rate actually applied (100 = full) |
-| Previous UP file | Clause 8 and 9 comparison |
+| Previous UP file | Clause 8 and 9 comparison, and clause 9 in `updateAfterUpClause8` |
+| `_up-no-and-date.xlsx`, `Import-Export-UP-Performance-Deem-Sample.xlsx`, `...-Direct-Sample.xlsx` | UP dates and templates for the performance reports |
+
+The previous UP file is found as this UP's number minus one **in the same year**, so the first UP of a
+year has no match **[confirm how it is handled]**.
+
+## JSON files keep old data
+
+When `saveUpDataAsJson` or the Import Performance usage macro continues from an earlier JSON file, figures
+already in that file are kept. If a UP was corrected after it was exported, adding it again does
+**not** correct them: rebuild the JSON without the old entry.
