@@ -51,6 +51,41 @@ other work.
 8. You cannot run or compile this code outside Excel. Never claim a change is tested: say what you
    checked by reading, and list what the user should run in Excel.
 
+## Language policy
+
+### Repository content
+
+- Write everything you author in English: code, identifiers, comments, messages, documentation,
+  tests, commit messages, branch names, and pull request titles and descriptions.
+- When the user gives instructions in Bengali, put their meaning into clear English. Do not
+  transliterate Bengali words, except established domain terms already used here, such as `Mushak`.
+- This policy never justifies renaming existing identifiers, sheet names, files or dictionary keys
+  (hard rules 4 and 5).
+
+### Exceptions: feature text and business data
+
+- Keep non-English text exactly as it is wherever the code matches, parses, writes or compares it.
+  Never translate, transliterate or normalise it beyond what the code already does.
+- This covers the Bengali labels in legacy font encoding, which look like random ASCII (hard rules 2
+  and 3). Do not report them as policy violations.
+- Limit new non-English text to the literal the feature needs, with an English comment giving its
+  meaning. New Bengali labels belong in `vs_code_not_supported_text`, which the user edits in the
+  VBA editor.
+- For any other non-English content, tell the user and suggest English. Change it only with approval.
+- If this policy conflicts with a hard rule or with data accuracy, the hard rule or the data wins.
+
+### Talking to the user
+
+- The user may write in Bengali, English or a mix. Reply in simple, clear Bengali, even to English
+  messages, unless they ask for another language.
+- Keep technical terms (function, commit, branch, workflow), code, commands, paths, identifiers and
+  error messages in English, exactly as they appear.
+- Show proposed repository content in English, even inside a Bengali explanation.
+- If an ambiguity could affect business rules, data or anything irreversible, ask a short question
+  in Bengali before that step.
+- When a task is done, summarise in Bengali bullets: what changed or was concluded, which files, what
+  was checked by reading, what the user must run in Excel, and what remains open.
+
 ## Working on the code
 
 - There is no build, linter or automated test. The source of truth for review is `src/*.bas`.
