@@ -47,7 +47,7 @@ carries into the next.
 | `_up-no-and-date.xlsx`, `Import-Export-UP-Performance-Deem-Sample.xlsx`, `...-Direct-Sample.xlsx` | UP dates and templates for the performance reports |
 
 The previous UP file is found as this UP's number minus one **in the same year**, so the first UP of a
-year has no match **[confirm how it is handled]**.
+year has no match and is handled by hand (see `docs/known-issues.md`).
 
 ## JSON files keep old data
 

@@ -100,4 +100,6 @@ the project owner: ask before relying on them, and remove the mark once confirme
 - `Dim a, b As String` makes `a` a `Variant`. This is common here; do not retype it in passing.
 - Branch from `main` (`fix/...`, `feat/...`, `docs/...`) and merge by pull request. Commit messages
   use `fix:`, `feat:` or `docs:`.
+- After a pull request is merged, delete its branch locally and on GitHub. First check that all its
+  commits are in `main`.
 - When behaviour changes, update the matching file in `docs/` in the same pull request.

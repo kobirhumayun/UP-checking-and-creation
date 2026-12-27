@@ -20,41 +20,62 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 
 **Clause 8 allocation** (`createNewUpClause8Information`, `createNewUpClause8DicGroupByGoods`)
 
-- Raw materials are handled by group. Balances already in the UP are used first. New receipts are
-  added, in Import Performance order, only while the group's balance is below the need.
+- Raw materials are handled by group. Except for cotton (next point), balances already in
+  the UP are used first. New receipts are added, in Import Performance order, only while the group's balance is below the need.
+- Cotton in a fabric UP is used in this order: Mushaks of this UP's BTB LCs, balances already in the
+  UP, then new imported cotton.
+- When there is not enough raw material, the available quantity is used and no message is shown. This
+  is intended. The check macro then reports `Used in UP <n>%`.
+- A group that DEDO consumption needs but clause 8 does not have is not reported, neither at creation
+  nor by the group comparison in the check macro. The owner does not need this for now.
 - Only receipts whose used quantity is 0 in Import Performance can be added.
 - "Used in this UP" moves to "previously used" when the next UP is made. Rows with a balance of
   0.01 or less are dropped, but each group keeps at least one row.
 - Groups come from the **previous UP's** clause 8. A group that is not there is not added
-  automatically **[confirm how new groups are first entered]**.
+  automatically: the first time a new raw material is used, the user adds its row by hand.
 - The yarn type of an existing row (garments, cotton, polyester, spandex) is read from the **cell
   comment** on its "used in this UP" quantity, and only then from Import Performance. Comments are
   data here: do not clear them.
 - Local cotton yarn is matched to the BTB LC in UP Issuing Status, unless its cell in column 20 has
-  the comment "B2B not use in UP".
+  the comment "B2B not use in UP". When to add that comment is the user's decision, case by case.
 - In a fabric UP, when Mushak and LC quantities differ by 0.1 kg or more, a "Mushak Pending" row holds
-  the shortfall; if the Mushaks exceed the LC in quantity or value, the macro stops. When quantities
-  match within 0.1 kg, a value difference is not checked **[confirm]**.
-- A UP is treated as **garments** when its first LC has `GarmentsQty` above 0. Its cotton then comes
+  the shortfall; if the Mushaks exceed the LC in quantity or value, the macro stops.
+- "Mushak Pending" only lets the UP be created automatically before the Mushak is in Import
+  Performance. A real Mushak must exist, and the user replaces the pending row with it by hand.
+- A value difference must also be shown when the quantities match. The code does not do this while
+  creating a UP yet (see `docs/known-issues.md`).
+- A UP is treated as **garments** when its first LC has `GarmentsQty` above 0. Checking only the first
+  LC is enough, because one UP never mixes fabric and garments LCs. Its cotton then comes
   only from the Mushaks of its BTB LCs, without the pending or excess check, and imported yarn only
   from the Bills of Entry assigned to its UDs. Fabric yarn balances are carried forward unused.
+- Materials with a fixed need of 0 in `main.afterYarnConsumption` (Detergent, Pumice Stone, Enzyme and
+  others) are garments washing materials. In a garments UP the user enters their quantities by hand.
 - Bills of Entry with "garments" in their cell comment are kept out of normal allocation.
 
 **Yarn and fabric** (`yarnConsumption`)
 
 - Metres convert to yards at `1.0936132983`, rounded per fabric line; the lost fractions are added
   to the last line of the file.
-- Yarn percentages are grouped as cotton, polyester or spandex and must total exactly 100. Tencel,
-  viscose and rayon count as polyester here.
+- Yarn percentages are grouped as cotton, polyester or spandex and must total exactly 100, otherwise
+  the macro stops. Tencel, viscose and rayon count as polyester here; for Tencel this conflicts with
+  the stock grouping (see `docs/known-issues.md`).
 - Yarn weight per yard in kg = weight (oz/yd2) x width (inch) / 36 / 16 / 2.2046, written to the
-  sheet as formulas.
+  sheet as formulas. It is multiplied by the yards, then 6% is added. DEDO sets the 6%, and it is the
+  same for every fabric until DEDO amends it.
+- Width: for two numbers such as `57/58` the average is used. When a third, larger number is also
+  given, such as `57/58` and `60`, the largest is used.
 - The process (black, indigo, topping/bottoming, mercerised, over-dyed, coated, PFD, ECRU) is
   detected by text patterns in the PI colour and finish. Black plus indigo, or bi-colour, counts as
   topping/bottoming. Over-dyeing implies mercerisation. A fabric with no recognised colour is counted
-  as both PFD and ECRU **[confirm]**.
+  as both PFD and ECRU; this is intended, because it is assumed to be white. Its mercerisation is not
+  counted. The owner sees room for improvement here.
+- `bleach` or `pfd` in the finish adds PFD even when the colour is black or indigo; this is intended.
 
 **Chemicals** (`dedo_consumption`)
 
+- The rates are set by DEDO, not by the company. Adding or removing a chemical in the recipe, or
+  changing a rate, first needs a full revised recipe from DEDO. Never change a rate in the code
+  without it.
 - Quantity = DEDO rate per process x process quantity x the percentage from the JSON file. Item names
   such as `7. Acetic Acid_Sl_8` are lookup keys: keep them exactly as they are, misspellings included.
 

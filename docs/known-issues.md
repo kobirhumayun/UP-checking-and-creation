@@ -7,3 +7,49 @@ Defects found but not fixed. Remove an entry in the pull request that fixes it.
 `reportAsUp.GroupedDictionaryFormateAsReportWs` has 43 headers but only 41 value lines: Soaping Agent
 and Pigments Dyes were added to the headers only. In the raw materials group report, everything from
 `Soaping Agent` onward is under the wrong heading (for example, vat dyes appear under `Pigments Dyes`).
+
+## First UP of a year is not supported
+
+UP numbers start again at `01` each calendar year, but the code always adds or subtracts one within the
+same year. Until this is fixed the user does these steps by hand:
+
+- `main.createNewUp`: from the last UP of a year it creates the next number of the **old** year.
+- `main.checkUpWithIpExpUdMlc` (`helperFunctionGetData.sourceDataPreviousUp`) and
+  `main.updateAfterUpClause8`: for UP `01` they look for `UP-00-<year>.xlsx`, which does not exist.
+
+A fix has to find the last UP of the previous year, for example by letting the user select the file.
+
+## BTB LC value difference is not shown when quantities match
+
+`afterConsumption.createNewUpClause8Information` compares Mushak and LC values only when the quantities
+differ by 0.1 kg or more. The owner confirmed that a value difference should be shown as well. Still to
+decide with the owner: the accepted value difference, and whether to warn or stop.
+`main.checkUpWithIpExpUdMlc` does compare the LC value in a finished UP.
+
+## Folder names still use the previous bond period
+
+`UP-period-2025-2026` (`general_utility_functions`, only the folder first shown in a file picker) and
+`Import & Export Performace 2025-2026` (`main.createExportImportPerformanceAsUp`, where templates are
+read and reports are written) should say `2026-2027`. Rename or create the real folders at the same
+time, otherwise the report macro will not find its files.
+
+## Tencel is polyester in consumption but cotton in stock
+
+`yarnConsumption.calculateYarnPercentage` counts Tencel in a fabric composition as polyester, but
+`data_from_imp_performance.createUseGroupDic` puts `Tencel Yarn` and `LYOCELL YARN` receipts in the
+cotton group. The need is therefore taken from polyester stock while the received yarn sits in cotton
+stock. The owner confirmed this is not intended and must be fixed. Still to decide with the owner: which
+group is right.
+
+## Yarn becomes 0 when a fabric width cannot be worked out
+
+`yarnConsumption.fabricWidthCalculation` shows "Calculation Error" but does not stop when its result
+differs from the largest number by 0.51 inch or more, as with `58/60`. The width cell stays empty, so
+that fabric's yarn is 0. Until this is fixed, do not use the UP after this message without correcting the
+width in the `Consumption` sheet. Suggested fix: stop the macro, as other data errors do.
+
+## Finish spellings that are not recognised
+
+`yarnConsumption.addYarnConsumptionInfoSourceDataAsDicUpIssuingStatus` looks for `mercerize` and
+`coated` in the PI finish. `Mercerised`, `Mercerization` or `Coating` would be skipped with no message.
+PI data does not use these spellings today, but it could.
