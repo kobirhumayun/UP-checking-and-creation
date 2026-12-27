@@ -83,6 +83,7 @@ First decide with the owner whether the project stays in VBA. If it does, the su
 | Business logic is confirmed before refactoring | Otherwise old bugs would be kept as rules |
 | The shifted report columns (`docs/known-issues.md`) will be fixed later | Owner's choice |
 | Merged branches are deleted locally and on GitHub | Owner's choice |
+| The first UP of a year (`docs/known-issues.md`) will be fixed later; wait for the owner to ask | Documentation comes first |
 | No warning for a raw material group missing from clause 8 | Not needed for now |
 | Garments washing materials stay manual; automate them some day | Owner's choice |
 
