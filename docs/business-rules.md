@@ -20,8 +20,14 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 
 **Clause 8 allocation** (`createNewUpClause8Information`, `createNewUpClause8DicGroupByGoods`)
 
-- Raw materials are handled by group. Balances already in the UP are used first. New receipts are
-  added, in Import Performance order, only while the group's balance is below the need.
+- Raw materials are handled by group. Except for cotton (next point), balances already in
+  the UP are used first. New receipts are added, in Import Performance order, only while the group's balance is below the need.
+- Cotton in a fabric UP is used in this order: Mushaks of this UP's BTB LCs, balances already in the
+  UP, then new imported cotton.
+- When there is not enough raw material, the available quantity is used and no message is shown. This
+  is intended. The check macro then reports `Used in UP <n>%`.
+- A group that DEDO consumption needs but clause 8 does not have is not reported, neither at creation
+  nor by the group comparison in the check macro. The owner does not need this for now.
 - Only receipts whose used quantity is 0 in Import Performance can be added.
 - "Used in this UP" moves to "previously used" when the next UP is made. Rows with a balance of
   0.01 or less are dropped, but each group keeps at least one row.
@@ -31,14 +37,19 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
   comment** on its "used in this UP" quantity, and only then from Import Performance. Comments are
   data here: do not clear them.
 - Local cotton yarn is matched to the BTB LC in UP Issuing Status, unless its cell in column 20 has
-  the comment "B2B not use in UP".
+  the comment "B2B not use in UP". When to add that comment is the user's decision, case by case.
 - In a fabric UP, when Mushak and LC quantities differ by 0.1 kg or more, a "Mushak Pending" row holds
   the shortfall; if the Mushaks exceed the LC in quantity or value, the macro stops.
+- "Mushak Pending" only lets the UP be created automatically before the Mushak is in Import
+  Performance. A real Mushak must exist, and the user replaces the pending row with it by hand.
 - A value difference must also be shown when the quantities match. The code does not do this while
   creating a UP yet (see `docs/known-issues.md`).
-- A UP is treated as **garments** when its first LC has `GarmentsQty` above 0. Its cotton then comes
+- A UP is treated as **garments** when its first LC has `GarmentsQty` above 0. Checking only the first
+  LC is enough, because one UP never mixes fabric and garments LCs. Its cotton then comes
   only from the Mushaks of its BTB LCs, without the pending or excess check, and imported yarn only
   from the Bills of Entry assigned to its UDs. Fabric yarn balances are carried forward unused.
+- Materials with a fixed need of 0 in `main.afterYarnConsumption` (Detergent, Pumice Stone, Enzyme and
+  others) are garments washing materials. In a garments UP the user enters their quantities by hand.
 - Bills of Entry with "garments" in their cell comment are kept out of normal allocation.
 
 **Yarn and fabric** (`yarnConsumption`)
