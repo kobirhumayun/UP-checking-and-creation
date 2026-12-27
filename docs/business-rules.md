@@ -26,15 +26,16 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 - "Used in this UP" moves to "previously used" when the next UP is made. Rows with a balance of
   0.01 or less are dropped, but each group keeps at least one row.
 - Groups come from the **previous UP's** clause 8. A group that is not there is not added
-  automatically **[confirm how new groups are first entered]**.
+  automatically: the first time a new raw material is used, the user adds its row by hand.
 - The yarn type of an existing row (garments, cotton, polyester, spandex) is read from the **cell
   comment** on its "used in this UP" quantity, and only then from Import Performance. Comments are
   data here: do not clear them.
 - Local cotton yarn is matched to the BTB LC in UP Issuing Status, unless its cell in column 20 has
   the comment "B2B not use in UP".
 - In a fabric UP, when Mushak and LC quantities differ by 0.1 kg or more, a "Mushak Pending" row holds
-  the shortfall; if the Mushaks exceed the LC in quantity or value, the macro stops. When quantities
-  match within 0.1 kg, a value difference is not checked **[confirm]**.
+  the shortfall; if the Mushaks exceed the LC in quantity or value, the macro stops.
+- A value difference must also be shown when the quantities match. The code does not do this while
+  creating a UP yet (see `docs/known-issues.md`).
 - A UP is treated as **garments** when its first LC has `GarmentsQty` above 0. Its cotton then comes
   only from the Mushaks of its BTB LCs, without the pending or excess check, and imported yarn only
   from the Bills of Entry assigned to its UDs. Fabric yarn balances are carried forward unused.
@@ -51,10 +52,13 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 - The process (black, indigo, topping/bottoming, mercerised, over-dyed, coated, PFD, ECRU) is
   detected by text patterns in the PI colour and finish. Black plus indigo, or bi-colour, counts as
   topping/bottoming. Over-dyeing implies mercerisation. A fabric with no recognised colour is counted
-  as both PFD and ECRU **[confirm]**.
+  as both PFD and ECRU; this is intended.
 
 **Chemicals** (`dedo_consumption`)
 
+- The rates are set by DEDO, not by the company. Adding or removing a chemical in the recipe, or
+  changing a rate, first needs a full revised recipe from DEDO. Never change a rate in the code
+  without it.
 - Quantity = DEDO rate per process x process quantity x the percentage from the JSON file. Item names
   such as `7. Acetic Acid_Sl_8` are lookup keys: keep them exactly as they are, misspellings included.
 

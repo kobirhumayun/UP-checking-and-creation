@@ -13,12 +13,12 @@ refactor the whole codebase safely, without changing any result it produces toda
 
 | Phase | State |
 |---|---|
-| 1. Documentation | First draft done, in pull request #10 |
-| 2. Business logic review | Not started |
+| 1. Documentation | Done |
+| 2. Business logic review | In progress, topic 1 of 7 done |
 | 3. Regression tests | Not started |
 | 4. Refactoring | Not started |
 
-**Next step:** once pull request #10 is merged, start phase 2, topic 1.
+**Next step:** phase 2, topic 2 (clause 8).
 
 ## Phases
 
@@ -43,7 +43,7 @@ For each topic:
 
 Topics:
 
-- [ ] 1. Terms and every open **[confirm]** item
+- [x] 1. Terms and every open **[confirm]** item
 - [ ] 2. Clause 8: allocation, Mushak Pending, garments UPs, how a new raw material group is entered
 - [ ] 3. Yarn consumption: fabric width, yarn percentages, process detection
 - [ ] 4. Chemicals and DEDO rates: where rates come from, when the percentages change
@@ -82,6 +82,7 @@ First decide with the owner whether the project stays in VBA. If it does, the su
 | Repository content in English, conversation in Bengali | See the language policy in `AGENTS.md` |
 | Business logic is confirmed before refactoring | Otherwise old bugs would be kept as rules |
 | The shifted report columns (`docs/known-issues.md`) will be fixed later | Owner's choice |
+| Merged branches are deleted locally and on GitHub | Owner's choice |
 
 ## Working across sessions and computers
 
