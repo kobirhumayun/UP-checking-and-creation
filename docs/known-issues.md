@@ -32,3 +32,24 @@ decide with the owner: the accepted value difference, and whether to warn or sto
 `Import & Export Performace 2025-2026` (`main.createExportImportPerformanceAsUp`, where templates are
 read and reports are written) should say `2026-2027`. Rename or create the real folders at the same
 time, otherwise the report macro will not find its files.
+
+## Tencel is polyester in consumption but cotton in stock
+
+`yarnConsumption.calculateYarnPercentage` counts Tencel in a fabric composition as polyester, but
+`data_from_imp_performance.createUseGroupDic` puts `Tencel Yarn` and `LYOCELL YARN` receipts in the
+cotton group. The need is therefore taken from polyester stock while the received yarn sits in cotton
+stock. The owner confirmed this is not intended and must be fixed. Still to decide with the owner: which
+group is right.
+
+## Yarn becomes 0 when a fabric width cannot be worked out
+
+`yarnConsumption.fabricWidthCalculation` shows "Calculation Error" but does not stop when its result
+differs from the largest number by 0.51 inch or more, as with `58/60`. The width cell stays empty, so
+that fabric's yarn is 0. Until this is fixed, do not use the UP after this message without correcting the
+width in the `Consumption` sheet. Suggested fix: stop the macro, as other data errors do.
+
+## Finish spellings that are not recognised
+
+`yarnConsumption.addYarnConsumptionInfoSourceDataAsDicUpIssuingStatus` looks for `mercerize` and
+`coated` in the PI finish. `Mercerised`, `Mercerization` or `Coating` would be skipped with no message.
+PI data does not use these spellings today, but it could.

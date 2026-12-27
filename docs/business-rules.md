@@ -56,14 +56,20 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 
 - Metres convert to yards at `1.0936132983`, rounded per fabric line; the lost fractions are added
   to the last line of the file.
-- Yarn percentages are grouped as cotton, polyester or spandex and must total exactly 100. Tencel,
-  viscose and rayon count as polyester here.
+- Yarn percentages are grouped as cotton, polyester or spandex and must total exactly 100, otherwise
+  the macro stops. Tencel, viscose and rayon count as polyester here; for Tencel this conflicts with
+  the stock grouping (see `docs/known-issues.md`).
 - Yarn weight per yard in kg = weight (oz/yd2) x width (inch) / 36 / 16 / 2.2046, written to the
-  sheet as formulas.
+  sheet as formulas. It is multiplied by the yards, then 6% is added. DEDO sets the 6%, and it is the
+  same for every fabric until DEDO amends it.
+- Width: for two numbers such as `57/58` the average is used. When a third, larger number is also
+  given, such as `57/58` and `60`, the largest is used.
 - The process (black, indigo, topping/bottoming, mercerised, over-dyed, coated, PFD, ECRU) is
   detected by text patterns in the PI colour and finish. Black plus indigo, or bi-colour, counts as
   topping/bottoming. Over-dyeing implies mercerisation. A fabric with no recognised colour is counted
-  as both PFD and ECRU; this is intended.
+  as both PFD and ECRU; this is intended, because it is assumed to be white. Its mercerisation is not
+  counted. The owner sees room for improvement here.
+- `bleach` or `pfd` in the finish adds PFD even when the colour is black or indigo; this is intended.
 
 **Chemicals** (`dedo_consumption`)
 

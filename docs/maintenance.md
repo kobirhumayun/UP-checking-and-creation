@@ -29,3 +29,9 @@ Two different periods are in use; do not replace them with one global search:
 Also check `UP-period-...` in `general_utility_functions` and `Import & Export Performace ...` in
 `main` (the folder name really is misspelled). Both follow the bond period but were missed in the last
 change (see `docs/known-issues.md`).
+
+## Change the 6% yarn addition
+
+Only after a DEDO amendment. The 6% is written in three places, which must stay equal:
+`yarnConsumption.yarnConsumptionInformationPutToProvidedWs` (once) and the clause 12(a) code in
+`afterConsumption` (the shown `6%` and the formula beside it).
