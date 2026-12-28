@@ -75,9 +75,19 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 
 - The rates are set by DEDO, not by the company. Adding or removing a chemical in the recipe, or
   changing a rate, first needs a full revised recipe from DEDO. Never change a rate in the code
-  without it.
-- Quantity = DEDO rate per process x process quantity x the percentage from the JSON file. Item names
-  such as `7. Acetic Acid_Sl_8` are lookup keys: keep them exactly as they are, misspellings included.
+  without it. The latest approved recipe is dated 8 January 2024.
+- Quantity = DEDO rate (%) x process quantity x the percentage from the JSON file. The process quantity
+  is yarn in kg. ETP/WTP uses the total yarn, and packing uses the total fabric in yards.
+- The JSON percentage depends on which raw materials are available. The user changes it often, after
+  the other calculations, which is why it is in a file and not in the code. The check macro uses the
+  current percentages, so an older UP can show differences; the owner accepts this.
+- Sulphur black and vat dyes always use the liquid rate, never the powder rate. This is deliberate for
+  now (see `docs/known-issues.md`).
+- For coated fabric only Resin is counted. This is deliberate for now (see `docs/known-issues.md`).
+- `Vat Dyes (Indigo Granular)` is a separate group in Import Performance but has no DEDO need of its
+  own. Its use is shown as `Vat Dyes`.
+- Item names such as `7. Acetic Acid_Sl_8` are lookup keys: keep them exactly as they are, misspellings
+  included.
 
 **Names and errors**
 

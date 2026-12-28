@@ -53,3 +53,14 @@ width in the `Consumption` sheet. Suggested fix: stop the macro, as other data e
 `yarnConsumption.addYarnConsumptionInfoSourceDataAsDicUpIssuingStatus` looks for `mercerize` and
 `coated` in the PI finish. `Mercerised`, `Mercerization` or `Coating` would be skipped with no message.
 PI data does not use these spellings today, but it could.
+
+## DEDO items waiting for a decision
+
+These are deliberate today. Do not change them without the owner's decision:
+
+- **Dyes:** the liquid rate is always used (Sl 6, 26, 46, 48), never the powder rate (Sl 5, 25, 45,
+  47). The owner says this is not really right; it will be settled in the next recipe approved by DEDO.
+- **Coating:** only Resin (Sl 78) is counted. Binder, pigment, wetting agent, softener, thickener,
+  wrinkle resistant agent and Deniart Trinity (Sl 79 to 85) are not.
+- **ETP and packing [confirm]:** Sodium Hydroxide, poly electrolyte and Alum (Sl 106 to 108) and Paper
+  Tube (Sl 111) have rates but belong to no group, so they never reach clause 8.

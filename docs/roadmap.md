@@ -18,7 +18,7 @@ refactor the whole codebase safely, without changing any result it produces toda
 | 3. Regression tests | Not started |
 | 4. Refactoring | Not started |
 
-**Next step:** phase 2, topic 4 (chemicals and DEDO rates).
+**Next step:** phase 2, finish topic 4 (see "In progress"), then topic 5.
 
 ## Phases
 
@@ -108,4 +108,8 @@ At the end of a session:
 
 ## In progress
 
-Nothing.
+Topic 4: the answers are recorded except for these open questions:
+
+- Is it right that Sl 106 to 108 and Sl 111 are not counted?
+- Has anyone compared the rates in the code with the recipe dated 8 January 2024?
+- Left from topic 3: are Tencel and Lyocell yarn cotton or polyester?
