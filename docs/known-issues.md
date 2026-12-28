@@ -38,15 +38,15 @@ time, otherwise the report macro will not find its files.
 `yarnConsumption.calculateYarnPercentage` counts Tencel in a fabric composition as polyester, but
 `data_from_imp_performance.createUseGroupDic` puts `Tencel Yarn` and `LYOCELL YARN` receipts in the
 cotton group. The need is therefore taken from polyester stock while the received yarn sits in cotton
-stock. The owner confirmed this is not intended and must be fixed. The owner will decide
-later which group is right.
+stock. The owner confirmed this is not intended and must be fixed, and will decide later which
+group is right.
 
 ## Yarn becomes 0 when a fabric width cannot be worked out
 
 `yarnConsumption.fabricWidthCalculation` shows "Calculation Error" but does not stop when its result
 differs from the largest number by 0.51 inch or more, as with `58/60`. The width cell stays empty, so
-that fabric's yarn is 0. Until this is fixed, do not use the UP after this message without correcting the
-width in the `Consumption` sheet. Suggested fix: stop the macro, as other data errors do.
+that fabric's yarn is 0. Until this is fixed, do not use the UP after this message as it is: create it
+again and correct the width before `afterYarnConsumption` runs (see `docs/workflows.md`). Suggested fix: stop the macro, as other data errors do.
 
 ## Finish spellings that are not recognised
 
@@ -63,5 +63,5 @@ These are deliberate today. Do not change them without the owner's decision:
 - **Coating:** only Resin (Sl 78) is counted. Binder, pigment, wetting agent, softener, thickener,
   wrinkle resistant agent and Deniart Trinity (Sl 79 to 85) are not.
 - **ETP and packing:** Sodium Hydroxide, poly electrolyte and Alum (Sl 106 to 108) and Paper
-  Tube (Sl 111) have rates but belong to no group, so they never reach clause 8. The owner will decide later, including whether the ETP Sodium
-  Hydroxide belongs in Caustic Soda.
+  Tube (Sl 111) have rates but belong to no group, so they never reach clause 8. The owner will
+  decide later, including whether the ETP Sodium Hydroxide belongs in Caustic Soda.

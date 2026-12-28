@@ -18,6 +18,12 @@ In a UP workbook, **worksheet 2 is the UP sheet**; `Consumption` and `Note` are 
 The new UP inherits its layout **and clause 8 balances** from the previous UP, so an error in one UP
 carries into the next.
 
+**Never run `afterYarnConsumption` twice on the same UP.** It treats the figures in the sheet as the
+previous UP's, so a second run counts this UP's own usage as already used, in clauses 8 and 9, with no
+message. To redo a UP, create it again from the previous UP and answer No to a complete UP. Then run
+`dealWithYarnConsumption`, make any correction in `Consumption`, and run `afterYarnConsumption` and
+`dealWithNote` once each.
+
 ## Other entry points
 
 | Macro | Purpose |
