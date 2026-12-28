@@ -38,8 +38,8 @@ time, otherwise the report macro will not find its files.
 `yarnConsumption.calculateYarnPercentage` counts Tencel in a fabric composition as polyester, but
 `data_from_imp_performance.createUseGroupDic` puts `Tencel Yarn` and `LYOCELL YARN` receipts in the
 cotton group. The need is therefore taken from polyester stock while the received yarn sits in cotton
-stock. The owner confirmed this is not intended and must be fixed. Still to decide with the owner: which
-group is right.
+stock. The owner confirmed this is not intended and must be fixed. The owner will decide
+later which group is right.
 
 ## Yarn becomes 0 when a fabric width cannot be worked out
 
@@ -62,5 +62,6 @@ These are deliberate today. Do not change them without the owner's decision:
   47). The owner says this is not really right; it will be settled in the next recipe approved by DEDO.
 - **Coating:** only Resin (Sl 78) is counted. Binder, pigment, wetting agent, softener, thickener,
   wrinkle resistant agent and Deniart Trinity (Sl 79 to 85) are not.
-- **ETP and packing [confirm]:** Sodium Hydroxide, poly electrolyte and Alum (Sl 106 to 108) and Paper
-  Tube (Sl 111) have rates but belong to no group, so they never reach clause 8.
+- **ETP and packing:** Sodium Hydroxide, poly electrolyte and Alum (Sl 106 to 108) and Paper
+  Tube (Sl 111) have rates but belong to no group, so they never reach clause 8. The owner will decide later, including whether the ETP Sodium
+  Hydroxide belongs in Caustic Soda.

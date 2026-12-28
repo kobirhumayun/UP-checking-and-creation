@@ -75,7 +75,8 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 
 - The rates are set by DEDO, not by the company. Adding or removing a chemical in the recipe, or
   changing a rate, first needs a full revised recipe from DEDO. Never change a rate in the code
-  without it. The latest approved recipe is dated 8 January 2024.
+  without it. The latest approved recipe is dated 8 January 2024. The
+  approving officer checks the quantities when a UP is submitted.
 - Quantity = DEDO rate (%) x process quantity x the percentage from the JSON file. The process quantity
   is yarn in kg. ETP/WTP uses the total yarn, and packing uses the total fabric in yards.
 - The JSON percentage depends on which raw materials are available. The user changes it often, after

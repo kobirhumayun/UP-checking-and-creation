@@ -14,11 +14,11 @@ refactor the whole codebase safely, without changing any result it produces toda
 | Phase | State |
 |---|---|
 | 1. Documentation | Done |
-| 2. Business logic review | In progress, topics 1 to 3 of 7 done |
+| 2. Business logic review | In progress, topics 1 to 4 of 7 done |
 | 3. Regression tests | Not started |
 | 4. Refactoring | Not started |
 
-**Next step:** phase 2, finish topic 4 (see "In progress"), then topic 5.
+**Next step:** phase 2, topic 5 (clauses 6, 7, 9 and 11 to 14).
 
 ## Phases
 
@@ -46,7 +46,7 @@ Topics:
 - [x] 1. Terms and every open **[confirm]** item
 - [x] 2. Clause 8: allocation, Mushak Pending, garments UPs, how a new raw material group is entered
 - [x] 3. Yarn consumption: fabric width, yarn percentages, process detection
-- [ ] 4. Chemicals and DEDO rates: where rates come from, when the percentages change
+- [x] 4. Chemicals and DEDO rates: where rates come from, when the percentages change
 - [ ] 5. Clauses 6, 7, 9 and 11 to 14
 - [ ] 6. UP checking: each comparison and its accepted difference. `helperFunctionCompareData` has not
       been read in full or documented yet
@@ -108,8 +108,7 @@ At the end of a session:
 
 ## In progress
 
-Topic 4: the answers are recorded except for these open questions:
+Nothing is half-finished. Decisions the owner will give later (details in `docs/known-issues.md`):
 
-- Is it right that Sl 106 to 108 and Sl 111 are not counted?
-- Has anyone compared the rates in the code with the recipe dated 8 January 2024?
-- Left from topic 3: are Tencel and Lyocell yarn cotton or polyester?
+- Tencel and Lyocell yarn: cotton or polyester.
+- DEDO items that are not counted: coating, ETP and Paper Tube.
