@@ -46,7 +46,8 @@ group is right.
 `yarnConsumption.fabricWidthCalculation` shows "Calculation Error" but does not stop when its result
 differs from the largest number by 0.51 inch or more, as with `58/60`. The width cell stays empty, so
 that fabric's yarn is 0. Until this is fixed, do not use the UP after this message as it is: create it
-again and correct the width before `afterYarnConsumption` runs (see `docs/workflows.md`). Suggested fix: stop the macro, as other data errors do.
+again and correct the width before `afterYarnConsumption` runs (see `docs/workflows.md`). Suggested
+fix: stop the macro, as other data errors do.
 
 ## Finish spellings that are not recognised
 

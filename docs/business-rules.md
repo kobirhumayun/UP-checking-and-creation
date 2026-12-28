@@ -90,6 +90,19 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 - Item names such as `7. Acetic Acid_Sl_8` are lookup keys: keep them exactly as they are, misspellings
   included.
 
+**Other clauses** (`createUp`, `afterConsumption`)
+
+- An LC is in USD or euro, never another currency. Euro is converted at a fixed 1.05 and rounded to a
+  whole dollar. This is an assumed rate that only shows an equivalent value, not a bank payment. The
+  owner would like it to be configurable some day.
+- One UP has at most 5 LCs. Clause 12(b) relies on this: it has 5 buyer cells.
+- Clause 9 takes total imports from `Summary of Grand Total` in Import Performance, counted from the
+  start of the bond period in March. The balance from the earlier period is worked out and entered by
+  hand. This stays manual.
+- In a garments UP the user enters the garments figures of clauses 12(a) and 12(b) by hand.
+- After any manual change in clause 8, `updateAfterUpClause8` must be run. Otherwise clauses 9 and 13
+  keep the old figures.
+
 **Names and errors**
 
 - Names are normalised with `general_utility_functions.RemoveInvalidChars` (spaces and punctuation
