@@ -18,6 +18,12 @@ In a UP workbook, **worksheet 2 is the UP sheet**; `Consumption` and `Note` are 
 The new UP inherits its layout **and clause 8 balances** from the previous UP, so an error in one UP
 carries into the next.
 
+**Never run `afterYarnConsumption` twice on the same UP.** It treats the figures in the sheet as the
+previous UP's, so a second run counts this UP's own usage as already used, in clauses 8 and 9, with no
+message. To redo a UP, create it again from the previous UP and answer No to a complete UP. Then run
+`dealWithYarnConsumption`, make any correction in `Consumption`, and run `afterYarnConsumption` and
+`dealWithNote` once each.
+
 ## Other entry points
 
 | Macro | Purpose |
@@ -52,5 +58,9 @@ year has no match and is handled by hand (see `docs/known-issues.md`).
 ## JSON files keep old data
 
 When `saveUpDataAsJson` or the Import Performance usage macro continues from an earlier JSON file, figures
-already in that file are kept. If a UP was corrected after it was exported, adding it again does
-**not** correct them: rebuild the JSON without the old entry.
+already in that file are kept. This is intended (see `docs/business-rules.md`). If a UP was corrected or
+recreated after it was exported, adding it again does **not** correct them: delete the JSON file and
+make it again from the UP files.
+
+`main.createExportImportPerformanceAsUp` also skips a UP whose report file already exists. Delete that
+file too when the UP has changed.

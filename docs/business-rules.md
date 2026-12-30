@@ -75,9 +75,61 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 
 - The rates are set by DEDO, not by the company. Adding or removing a chemical in the recipe, or
   changing a rate, first needs a full revised recipe from DEDO. Never change a rate in the code
-  without it.
-- Quantity = DEDO rate per process x process quantity x the percentage from the JSON file. Item names
-  such as `7. Acetic Acid_Sl_8` are lookup keys: keep them exactly as they are, misspellings included.
+  without it. The latest approved recipe is dated 8 January 2024. The
+  approving officer checks the quantities when a UP is submitted.
+- Quantity = DEDO rate (%) x process quantity x the percentage from the JSON file. The process quantity
+  is yarn in kg. ETP/WTP uses the total yarn, and packing uses the total fabric in yards.
+- The JSON percentage depends on which raw materials are available. The user changes it often, after
+  the other calculations, which is why it is in a file and not in the code. The check macro uses the
+  current percentages, so an older UP can show differences; the owner accepts this.
+- Sulphur black and vat dyes always use the liquid rate, never the powder rate. This is deliberate for
+  now (see `docs/known-issues.md`).
+- For coated fabric only Resin is counted. This is deliberate for now (see `docs/known-issues.md`).
+- `Vat Dyes (Indigo Granular)` is a separate group in Import Performance but has no DEDO need of its
+  own. Its use is shown as `Vat Dyes`.
+- Item names such as `7. Acetic Acid_Sl_8` are lookup keys: keep them exactly as they are, misspellings
+  included.
+
+**Other clauses** (`createUp`, `afterConsumption`)
+
+- An LC is in USD or euro, never another currency. Euro is converted at a fixed 1.05 and rounded to a
+  whole dollar. This is an assumed rate that only shows an equivalent value, not a bank payment. The
+  owner would like it to be configurable some day.
+- One UP has at most 5 LCs. Clause 12(b) relies on this: it has 5 buyer cells.
+- Clause 9 takes total imports from `Summary of Grand Total` in Import Performance, counted from the
+  start of the bond period in March. The balance from the earlier period is worked out and entered by
+  hand. This stays manual.
+- In a garments UP the user enters the garments figures of clauses 12(a) and 12(b) by hand.
+- After any manual change in clause 8, `updateAfterUpClause8` must be run. Otherwise clauses 9 and 13
+  keep the old figures.
+
+**UP checking** (`main.checkUpWithIpExpUdMlc`, `helperFunctionCompareData`)
+
+| Clause | Compared with | Accepted difference |
+|---|---|---|
+| 6, 7 | UP Issuing Status | None; total quantity to a whole yard |
+| 8, each receipt | Import Performance | None, at two decimals |
+| 8, balance brought forward | Previous UP | Below 0.1 |
+| 8, BTB LC | UP Issuing Status | Per LC none, at two decimals; total to a whole number |
+| 8, quantity per group | DEDO need | Below 0.2 |
+| 9 | Clause 8, previous UP, `Summary of Grand Total` | Below 0.1 |
+| 11, 12(a), 12(b), 13 | Clauses 6, 7 and 8, `Consumption` | None, at two decimals |
+
+The owner no longer remembers why 0.1 and 0.2 differ, and wants one consistent limit, chosen after
+testing. The checks still missing are listed in `docs/known-issues.md`.
+
+**Reports and JSON files** (`readUp`, `reportAsUp`, `general_utility_functions`)
+
+- Every report reads the JSON made by `readUp.saveUpDataAsJson`, not the UP files.
+- A UP already in a JSON file is never replaced by adding it again. This is intended: recorded figures
+  must stay as they were. If a UP is recreated, delete the JSON and make it again
+  (see `docs/workflows.md`).
+- When usage is written to Import Performance, a total within 0.8 (kg or USD) of the received figure
+  is replaced by the received figure. This is intended; the size of the limit may be reviewed by
+  testing.
+- In the raw materials group report, foreign yarn, local yarn, total chemicals, `Vat Dyes (Indigo
+  Granular)` and granular sulphur dyes are always written as 0. This is a deliberate stopgap, to be
+  improved during the refactor.
 
 **Names and errors**
 

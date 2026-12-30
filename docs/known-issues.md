@@ -38,18 +38,65 @@ time, otherwise the report macro will not find its files.
 `yarnConsumption.calculateYarnPercentage` counts Tencel in a fabric composition as polyester, but
 `data_from_imp_performance.createUseGroupDic` puts `Tencel Yarn` and `LYOCELL YARN` receipts in the
 cotton group. The need is therefore taken from polyester stock while the received yarn sits in cotton
-stock. The owner confirmed this is not intended and must be fixed. Still to decide with the owner: which
+stock. The owner confirmed this is not intended and must be fixed, and will decide later which
 group is right.
 
 ## Yarn becomes 0 when a fabric width cannot be worked out
 
 `yarnConsumption.fabricWidthCalculation` shows "Calculation Error" but does not stop when its result
 differs from the largest number by 0.51 inch or more, as with `58/60`. The width cell stays empty, so
-that fabric's yarn is 0. Until this is fixed, do not use the UP after this message without correcting the
-width in the `Consumption` sheet. Suggested fix: stop the macro, as other data errors do.
+that fabric's yarn is 0. Until this is fixed, do not use the UP after this message as it is: create it
+again and correct the width before `afterYarnConsumption` runs (see `docs/workflows.md`). Suggested
+fix: stop the macro, as other data errors do.
 
 ## Finish spellings that are not recognised
 
 `yarnConsumption.addYarnConsumptionInfoSourceDataAsDicUpIssuingStatus` looks for `mercerize` and
 `coated` in the PI finish. `Mercerised`, `Mercerization` or `Coating` would be skipped with no message.
 PI data does not use these spellings today, but it could.
+
+## DEDO items waiting for a decision
+
+These are deliberate today. Do not change them without the owner's decision:
+
+- **Dyes:** the liquid rate is always used (Sl 6, 26, 46, 48), never the powder rate (Sl 5, 25, 45,
+  47). The owner says this is not really right; it will be settled in the next recipe approved by DEDO.
+- **Coating:** only Resin (Sl 78) is counted. Binder, pigment, wetting agent, softener, thickener,
+  wrinkle resistant agent and Deniart Trinity (Sl 79 to 85) are not.
+- **ETP and packing:** Sodium Hydroxide, poly electrolyte and Alum (Sl 106 to 108) and Paper
+  Tube (Sl 111) have rates but belong to no group, so they never reach clause 8. The owner will
+  decide later, including whether the ETP Sodium Hydroxide belongs in Caustic Soda.
+
+## Gaps in the check macro
+
+All in `main.checkUpWithIpExpUdMlc` and `helperFunctionCompareData`. The owner wants them settled during
+the refactor.
+
+Not checked yet, to be added:
+
+- Width, weight, composition and process in `Consumption` against `PIReport.xlsx`. Today a blank width,
+  and so a yarn quantity of 0, is not reported directly.
+- Clause 14, and the LC date and amendment in clause 7.
+
+Wrong or inconsistent, to be fixed:
+
+- **Euro LCs:** the UP total in USD is compared with the unconverted euro amount, and the per-LC sum
+  reads the text `Euro ...` as a number, which should fail. Euro LCs are rare and this comes from
+  reading the code, so test it first.
+- **"B2B not use in UP":** the comment is ignored, so these BTB LCs are reported as a mismatch. The
+  owner knows this and skips them for now.
+- **Accepted differences:** 0.1 for balances and clause 9 but 0.2 for quantities per group, with no
+  known reason. Test on real UPs, then use one consistent limit.
+- **Rows left out:** a previous UP row missing from the new UP passes with a balance of up to about 0.5,
+  while creation drops a row only at 0.01 or less. Both must use the same limit.
+
+## Report improvements for the refactor
+
+The owner accepts today's behaviour as a stopgap and wants these improved:
+
+- **Unknown raw material:** `reportAsUp.GroupedDictionaryFormateAsReportWs` leaves out any material that
+  is not in its fixed list, with no message. Show a message that names it.
+- **Columns always 0:** calculate the columns listed in `docs/business-rules.md` where possible.
+- **Single UP:** `general_utility_functions.upSequenceArrayFromUpRange` needs the start number to be
+  smaller than the end number, so the performance report cannot be made for one UP.
+- **Limit of 0.8** when usage is written to Import Performance: check by testing whether it is right.
