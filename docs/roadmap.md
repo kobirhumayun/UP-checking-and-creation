@@ -14,12 +14,12 @@ refactor the whole codebase safely, without changing any result it produces toda
 | Phase | State |
 |---|---|
 | 1. Documentation | Done |
-| 2. Business logic review | In progress, topics 1 to 5 of 7 done, topic 6 almost done |
+| 2. Business logic review | Done |
 | 3. Regression tests | Not started |
 | 4. Refactoring | Not started |
 
-**Next step:** phase 2, confirm the accepted differences of topic 6, then topic 7
-(reports and JSON files).
+**Next step:** phase 3, agree with the owner which real UPs to use as test cases, where their files
+are kept outside git, and how both computers get them.
 
 ## Phases
 
@@ -30,8 +30,8 @@ production fixes continue as usual and keep the documents up to date.
 
 ### 2. Business logic review
 
-The current `docs/business-rules.md` is a draft: it says what the code does, not whether that is
-right. Go through one topic at a time with the project owner, on a branch such as
+`docs/business-rules.md` started as a draft that said what the code does, not whether that is right.
+The method was to go through one topic at a time with the project owner, on a branch such as
 `docs/business-rules-review`.
 
 For each topic:
@@ -49,8 +49,8 @@ Topics:
 - [x] 3. Yarn consumption: fabric width, yarn percentages, process detection
 - [x] 4. Chemicals and DEDO rates: where rates come from, when the percentages change
 - [x] 5. Clauses 6, 7, 9 and 11 to 14
-- [ ] 6. UP checking: each comparison and its accepted difference
-- [ ] 7. Reports and JSON files
+- [x] 6. UP checking: each comparison and its accepted difference
+- [x] 7. Reports and JSON files
 
 ### 3. Regression tests
 
@@ -86,6 +86,7 @@ First decide with the owner whether the project stays in VBA. If it does, the su
 | The first UP of a year (`docs/known-issues.md`) will be fixed later; wait for the owner to ask | Documentation comes first |
 | No warning for a raw material group missing from clause 8 | Not needed for now |
 | Gaps in the check macro are closed during the refactor | Owner's choice; see `docs/known-issues.md` |
+| A UP in a JSON file is never overwritten; delete the JSON and make it again | Recorded figures must not change |
 | Garments washing materials stay manual; automate them some day | Owner's choice |
 
 ## Working across sessions and computers
@@ -109,7 +110,7 @@ At the end of a session:
 
 ## In progress
 
-Topic 6: only the **[confirm]** marks in the UP checking table of `docs/business-rules.md` are open.
+Nothing is half-finished.
 
 Decisions the owner will give later (details in `docs/known-issues.md`):
 

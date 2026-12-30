@@ -58,5 +58,9 @@ year has no match and is handled by hand (see `docs/known-issues.md`).
 ## JSON files keep old data
 
 When `saveUpDataAsJson` or the Import Performance usage macro continues from an earlier JSON file, figures
-already in that file are kept. If a UP was corrected after it was exported, adding it again does
-**not** correct them: rebuild the JSON without the old entry.
+already in that file are kept. This is intended (see `docs/business-rules.md`). If a UP was corrected or
+recreated after it was exported, adding it again does **not** correct them: delete the JSON file and
+make it again from the UP files.
+
+`main.createExportImportPerformanceAsUp` also skips a UP whose report file already exists. Delete that
+file too when the UP has changed.

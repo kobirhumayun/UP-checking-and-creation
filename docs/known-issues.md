@@ -85,5 +85,18 @@ Wrong or inconsistent, to be fixed:
   reading the code, so test it first.
 - **"B2B not use in UP":** the comment is ignored, so these BTB LCs are reported as a mismatch. The
   owner knows this and skips them for now.
+- **Accepted differences:** 0.1 for balances and clause 9 but 0.2 for quantities per group, with no
+  known reason. Test on real UPs, then use one consistent limit.
 - **Rows left out:** a previous UP row missing from the new UP passes with a balance of up to about 0.5,
   while creation drops a row only at 0.01 or less. Both must use the same limit.
+
+## Report improvements for the refactor
+
+The owner accepts today's behaviour as a stopgap and wants these improved:
+
+- **Unknown raw material:** `reportAsUp.GroupedDictionaryFormateAsReportWs` leaves out any material that
+  is not in its fixed list, with no message. Show a message that names it.
+- **Columns always 0:** calculate the columns listed in `docs/business-rules.md` where possible.
+- **Single UP:** `general_utility_functions.upSequenceArrayFromUpRange` needs the start number to be
+  smaller than the end number, so the performance report cannot be made for one UP.
+- **Limit of 0.8** when usage is written to Import Performance: check by testing whether it is right.

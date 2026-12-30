@@ -109,13 +109,27 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 |---|---|---|
 | 6, 7 | UP Issuing Status | None; total quantity to a whole yard |
 | 8, each receipt | Import Performance | None, at two decimals |
-| 8, balance brought forward | Previous UP | Below 0.1 **[confirm]** |
+| 8, balance brought forward | Previous UP | Below 0.1 |
 | 8, BTB LC | UP Issuing Status | Per LC none, at two decimals; total to a whole number |
-| 8, quantity per group | DEDO need | Below 0.2 **[confirm]** |
-| 9 | Clause 8, previous UP, `Summary of Grand Total` | Below 0.1 **[confirm]** |
+| 8, quantity per group | DEDO need | Below 0.2 |
+| 9 | Clause 8, previous UP, `Summary of Grand Total` | Below 0.1 |
 | 11, 12(a), 12(b), 13 | Clauses 6, 7 and 8, `Consumption` | None, at two decimals |
 
-The checks still missing are listed in `docs/known-issues.md`.
+The owner no longer remembers why 0.1 and 0.2 differ, and wants one consistent limit, chosen after
+testing. The checks still missing are listed in `docs/known-issues.md`.
+
+**Reports and JSON files** (`readUp`, `reportAsUp`, `general_utility_functions`)
+
+- Every report reads the JSON made by `readUp.saveUpDataAsJson`, not the UP files.
+- A UP already in a JSON file is never replaced by adding it again. This is intended: recorded figures
+  must stay as they were. If a UP is recreated, delete the JSON and make it again
+  (see `docs/workflows.md`).
+- When usage is written to Import Performance, a total within 0.8 (kg or USD) of the received figure
+  is replaced by the received figure. This is intended; the size of the limit may be reviewed by
+  testing.
+- In the raw materials group report, foreign yarn, local yarn, total chemicals, `Vat Dyes (Indigo
+  Granular)` and granular sulphur dyes are always written as 0. This is a deliberate stopgap, to be
+  improved during the refactor.
 
 **Names and errors**
 
