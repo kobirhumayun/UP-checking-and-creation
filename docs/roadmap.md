@@ -14,11 +14,12 @@ refactor the whole codebase safely, without changing any result it produces toda
 | Phase | State |
 |---|---|
 | 1. Documentation | Done |
-| 2. Business logic review | In progress, topics 1 to 5 of 7 done |
+| 2. Business logic review | In progress, topics 1 to 5 of 7 done, topic 6 almost done |
 | 3. Regression tests | Not started |
 | 4. Refactoring | Not started |
 
-**Next step:** phase 2, topic 6 (UP checking).
+**Next step:** phase 2, confirm the accepted differences of topic 6, then topic 7
+(reports and JSON files).
 
 ## Phases
 
@@ -48,8 +49,7 @@ Topics:
 - [x] 3. Yarn consumption: fabric width, yarn percentages, process detection
 - [x] 4. Chemicals and DEDO rates: where rates come from, when the percentages change
 - [x] 5. Clauses 6, 7, 9 and 11 to 14
-- [ ] 6. UP checking: each comparison and its accepted difference. `helperFunctionCompareData` has not
-      been read in full or documented yet
+- [ ] 6. UP checking: each comparison and its accepted difference
 - [ ] 7. Reports and JSON files
 
 ### 3. Regression tests
@@ -85,6 +85,7 @@ First decide with the owner whether the project stays in VBA. If it does, the su
 | Merged branches are deleted locally and on GitHub | Owner's choice |
 | The first UP of a year (`docs/known-issues.md`) will be fixed later; wait for the owner to ask | Documentation comes first |
 | No warning for a raw material group missing from clause 8 | Not needed for now |
+| Gaps in the check macro are closed during the refactor | Owner's choice; see `docs/known-issues.md` |
 | Garments washing materials stay manual; automate them some day | Owner's choice |
 
 ## Working across sessions and computers
@@ -108,7 +109,9 @@ At the end of a session:
 
 ## In progress
 
-Nothing is half-finished. Decisions the owner will give later (details in `docs/known-issues.md`):
+Topic 6: only the **[confirm]** marks in the UP checking table of `docs/business-rules.md` are open.
+
+Decisions the owner will give later (details in `docs/known-issues.md`):
 
 - Tencel and Lyocell yarn: cotton or polyester.
 - DEDO items that are not counted: coating, ETP and Paper Tube.

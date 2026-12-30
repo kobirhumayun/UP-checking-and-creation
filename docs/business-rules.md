@@ -103,6 +103,20 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 - After any manual change in clause 8, `updateAfterUpClause8` must be run. Otherwise clauses 9 and 13
   keep the old figures.
 
+**UP checking** (`main.checkUpWithIpExpUdMlc`, `helperFunctionCompareData`)
+
+| Clause | Compared with | Accepted difference |
+|---|---|---|
+| 6, 7 | UP Issuing Status | None; total quantity to a whole yard |
+| 8, each receipt | Import Performance | None, at two decimals |
+| 8, balance brought forward | Previous UP | Below 0.1 **[confirm]** |
+| 8, BTB LC | UP Issuing Status | Per LC none, at two decimals; total to a whole number |
+| 8, quantity per group | DEDO need | Below 0.2 **[confirm]** |
+| 9 | Clause 8, previous UP, `Summary of Grand Total` | Below 0.1 **[confirm]** |
+| 11, 12(a), 12(b), 13 | Clauses 6, 7 and 8, `Consumption` | None, at two decimals |
+
+The checks still missing are listed in `docs/known-issues.md`.
+
 **Names and errors**
 
 - Names are normalised with `general_utility_functions.RemoveInvalidChars` (spaces and punctuation

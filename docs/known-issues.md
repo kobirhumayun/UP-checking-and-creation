@@ -66,3 +66,24 @@ These are deliberate today. Do not change them without the owner's decision:
 - **ETP and packing:** Sodium Hydroxide, poly electrolyte and Alum (Sl 106 to 108) and Paper
   Tube (Sl 111) have rates but belong to no group, so they never reach clause 8. The owner will
   decide later, including whether the ETP Sodium Hydroxide belongs in Caustic Soda.
+
+## Gaps in the check macro
+
+All in `main.checkUpWithIpExpUdMlc` and `helperFunctionCompareData`. The owner wants them settled during
+the refactor.
+
+Not checked yet, to be added:
+
+- Width, weight, composition and process in `Consumption` against `PIReport.xlsx`. Today a blank width,
+  and so a yarn quantity of 0, is not reported directly.
+- Clause 14, and the LC date and amendment in clause 7.
+
+Wrong or inconsistent, to be fixed:
+
+- **Euro LCs:** the UP total in USD is compared with the unconverted euro amount, and the per-LC sum
+  reads the text `Euro ...` as a number, which should fail. Euro LCs are rare and this comes from
+  reading the code, so test it first.
+- **"B2B not use in UP":** the comment is ignored, so these BTB LCs are reported as a mismatch. The
+  owner knows this and skips them for now.
+- **Rows left out:** a previous UP row missing from the new UP passes with a balance of up to about 0.5,
+  while creation drops a row only at 0.01 or less. Both must use the same limit.
