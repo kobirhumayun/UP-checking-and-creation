@@ -38,12 +38,13 @@ restricted.
    depends on too many things to automate.
 4. An operator creates the UP with `main.createNewUp`.
 5. The owner checks it with `main.checkUpWithIpExpUdMlc`. This is the last check before submission.
-6. The usage is written to Import Performance. This is needed after **every** UP: otherwise a Bill of
-   Entry or Mushak that is already used could be used again. `createNewUp` stops if the last UP is not
-   recorded there.
-7. The UP is printed with its `Note` sheet and submitted. The officer reviews the **paper**, not the Excel
+6. The UP is printed with its `Note` sheet and submitted. The officer reviews the **paper**, not the Excel
    file, so the printed layout matters too.
-8. The approval date becomes the date of the UP.
+7. The approval date becomes the date of the UP.
+
+The usage of **every** UP must also be written to Import Performance: otherwise a Bill of Entry or Mushak
+that is already used could be used again. There is no fixed moment for this, before or after submission, as
+long as it is done before the next UP is made. `createNewUp` stops if the last UP is not recorded there.
 
 Several UPs can be made one after another and submitted together on the same day. UPs for a new day are
 made only after all earlier ones are approved.
