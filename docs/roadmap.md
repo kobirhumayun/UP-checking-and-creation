@@ -118,3 +118,5 @@ Decisions the owner will give later (details in `docs/known-issues.md`):
 
 - DEDO items that are not counted: coating, ETP and Paper Tube.
 - The first lowest and highest values of the value addition warning range.
+- The items marked **[confirm]** in `docs/business-rules.md`: over-dyeing without a colour, and the DEDO grouping
+  of rope opening chemical and of wetting agent and detergent.

@@ -40,6 +40,13 @@ message. To redo a UP, create it again from the previous UP and answer No to a c
 
 `main.test` is a scratch procedure, not a test suite.
 
+## Several LC amendments in one commercial file
+
+If two rows in UP Issuing Status have the same `CommercialFileNo`, each row gets all PI lines of that file, so
+the quantities do not match and `dealWithYarnConsumption` stops with "May be bellow commercial file include
+multiple LC Amnd". Add an extension to the file number so that each row is unique, and make the same change to
+the matching lines in `PIReport.xlsx`. This comes from the code and its message.
+
 ## Source files
 
 | File | Used for |

@@ -20,6 +20,19 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 
 ## Rules found in the code
 
+**Reading the source workbooks**
+
+- In UP Issuing Status the quantity and LC amount cells hold **plain numbers**. The unit (yard or metre) and
+  the currency (USD or euro) are shown only by the **cell number format**, and the code reads them from it: a
+  format ending in `"Mtr"` means metres, a euro format means euro, anything else means yards or USD. This is
+  intended, so that the cells still work in Excel formulas. The format is data here: changing or clearing it
+  changes the result with no message.
+- One Bill of Entry or Mushak can have several rows in Import Performance, because it can cover several raw
+  materials. A receipt is therefore identified by LC, Bill of Entry/Mushak number, quantity and value together
+  (`dictKeyGeneratorWithLcMushakOrBillOfEntryQtyAndValue`), never by the number alone.
+- PI lines are matched to an LC by `CommercialFileNo`. The macro stops unless the PI quantity equals the
+  quantity in UP Issuing Status exactly and the unit is the same.
+
 **Clause 8 allocation** (`createNewUpClause8Information`, `createNewUpClause8DicGroupByGoods`)
 
 - Raw materials are handled by group. Except for cotton (next point), balances already in
@@ -53,6 +66,7 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 - Materials with a fixed need of 0 in `main.afterYarnConsumption` (Detergent, Pumice Stone, Enzyme and
   others) are garments washing materials. In a garments UP the user enters their quantities by hand.
 - Bills of Entry with "garments" in their cell comment are kept out of normal allocation.
+- The value used is always proportional: total value / total quantity x quantity used.
 
 **Yarn and fabric** (`yarnConsumption`)
 
@@ -72,6 +86,11 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
   topping/bottoming. Over-dyeing implies mercerisation. A fabric with no recognised colour is counted
   as both PFD and ECRU; this is intended, because it is assumed to be white. Its mercerisation is not
   counted. The owner sees room for improvement here.
+- Colour names: `black` or `vanta` means black; `indigo` or `blue` means indigo.
+- When over-dyeing is found but no colour is recognised, the macro asks whether to calculate without a colour.
+  "No" stops it. "Yes" counts the fabric as over-dyed, PFD and ECRU. The comment in the code says this
+  should not happen and that the colour name must be added to the patterns. **[confirm]** whether "Yes" is ever
+  right.
 - `bleach` or `pfd` in the finish adds PFD even when the colour is black or indigo; this is intended.
 
 **Chemicals** (`dedo_consumption`)
@@ -90,6 +109,8 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 - For coated fabric only Resin is counted. This is deliberate for now (see `docs/known-issues.md`).
 - `Vat Dyes (Indigo Granular)` is a separate group in Import Performance but has no DEDO need of its
   own. Its use is shown as `Vat Dyes`.
+- Two groupings are not obvious from the DEDO names: "Rope opening chemical" is counted as `Softener`, and
+  "Wetting agent and Detergent" entirely as `Wetting Agent`. **[confirm]** both.
 - Item names such as `7. Acetic Acid_Sl_8` are lookup keys: keep them exactly as they are, misspellings
   included.
 
@@ -99,6 +120,11 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
   whole dollar. This is an assumed rate that only shows an equivalent value, not a bank payment. The
   owner would like it to be configurable some day.
 - One UP has at most 5 LCs. Clause 12(b) relies on this: it has 5 buyer cells.
+- The last cell of each LC in clause 7 shows: the master LC for a deemed export, the EXP for fabric sent
+  abroad, the EXP and IP for an EPZ, and the LC or sales contract's own number for the company's garments.
+- Clauses 9 and 13 have six classes, chosen by the name of the goods: `yarn`, `dyes`, `Stretch Wrapping Film`,
+  and everything else is a chemical. Yarn and chemicals are split into imported (number starts with `C-`) and
+  local (starts with `M`). Every dye, including Pigments Dyes and Reactive Dyes, belongs to dyes, not chemicals.
 - Clause 9 takes total imports from `Summary of Grand Total` in Import Performance, counted from the
   start of the bond period in March. The balance from the earlier period is worked out and entered by
   hand. This stays manual.
