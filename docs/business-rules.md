@@ -57,8 +57,9 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 - Metres convert to yards at `1.0936132983`, rounded per fabric line; the lost fractions are added
   to the last line of the file.
 - Yarn percentages are grouped as cotton, polyester or spandex and must total exactly 100, otherwise
-  the macro stops. Tencel, viscose and rayon count as polyester here; for Tencel this conflicts with
-  the stock grouping (see `docs/known-issues.md`).
+  the macro stops. Viscose and rayon count as polyester.
+- Tencel and Lyocell count as cotton, in fabric compositions and in received stock. The code does not
+  follow this yet (see `docs/known-issues.md`).
 - Yarn weight per yard in kg = weight (oz/yd2) x width (inch) / 36 / 16 / 2.2046, written to the
   sheet as formulas. It is multiplied by the yards, then 6% is added. DEDO sets the 6%, and it is the
   same for every fabric until DEDO amends it.

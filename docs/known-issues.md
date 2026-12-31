@@ -33,13 +33,19 @@ decide with the owner: the accepted value difference, and whether to warn or sto
 read and reports are written) should say `2026-2027`. Rename or create the real folders at the same
 time, otherwise the report macro will not find its files.
 
-## Tencel is polyester in consumption but cotton in stock
+## Tencel and Lyocell are not counted as cotton everywhere
 
-`yarnConsumption.calculateYarnPercentage` counts Tencel in a fabric composition as polyester, but
-`data_from_imp_performance.createUseGroupDic` puts `Tencel Yarn` and `LYOCELL YARN` receipts in the
-cotton group. The need is therefore taken from polyester stock while the received yarn sits in cotton
-stock. The owner confirmed this is not intended and must be fixed, and will decide later which
-group is right.
+The owner confirmed that Tencel and Lyocell count as **cotton**. The code does not follow this yet; fix
+it during the refactor, after the regression tests exist.
+
+- `yarnConsumption.calculateYarnPercentage` counts Tencel in a fabric composition as polyester, so the
+  need is taken from polyester stock. It does not know Lyocell: a composition that names only Lyocell
+  does not total 100, and the macro stops. Move `Tencel` to the cotton list and add `Lyocell` there.
+- `data_from_imp_performance.createUseGroupDic` already puts `Tencel Yarn` and `LYOCELL YARN` receipts
+  in cotton, but `65% Tencel 35% Cotton Yarn` in polyester. Move it to cotton. Local receipts of it
+  will then be matched to the BTB LC in UP Issuing Status, like other local cotton.
+- After the fix, a clause 8 row whose cell comment says `polyester` still stays in polyester, because
+  the comment is read first. Check the comments on existing Tencel rows.
 
 ## Yarn becomes 0 when a fabric width cannot be worked out
 

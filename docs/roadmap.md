@@ -87,6 +87,8 @@ First decide with the owner whether the project stays in VBA. If it does, the su
 | No warning for a raw material group missing from clause 8 | Not needed for now |
 | Gaps in the check macro are closed during the refactor | Owner's choice; see `docs/known-issues.md` |
 | A UP in a JSON file is never overwritten; delete the JSON and make it again | Recorded figures must not change |
+| Tencel and Lyocell yarn count as cotton; change the code during the refactor | Owner's decision; see `docs/known-issues.md` |
+| No code changes before the regression tests exist | Owner does not want the risk of an unproven change |
 | Garments washing materials stay manual; automate them some day | Owner's choice |
 
 ## Working across sessions and computers
@@ -114,5 +116,4 @@ Nothing is half-finished.
 
 Decisions the owner will give later (details in `docs/known-issues.md`):
 
-- Tencel and Lyocell yarn: cotton or polyester.
 - DEDO items that are not counted: coating, ETP and Paper Tube.
