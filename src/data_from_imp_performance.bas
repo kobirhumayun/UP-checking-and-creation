@@ -30,6 +30,7 @@ Private Function createUseGroupDic() As Object
     "LYOCELL YARN", _
     "TENCEL YARN", _
     "Tencel Yarn", _
+    "65% Tencel 35% Cotton Yarn", _
     "Hemp Yarn", _
     "True Hemp Yarn"))
 
@@ -37,7 +38,6 @@ Private Function createUseGroupDic() As Object
     Array("35% Cotton 65% Polyester Yarn", _
     "65% Polyester 35% Cotton Spandex Yarn", _
     "65% Polyester 35% Rayon Yarn", _
-    "65% Tencel 35% Cotton Yarn", _
     "Polyester Yarn", _
     "65% Polyester 35% Cotton Yarn", _
     "Viscose Rayon Yarn"))

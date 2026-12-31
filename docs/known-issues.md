@@ -33,14 +33,6 @@ decide with the owner: the accepted value difference, and whether to warn or sto
 read and reports are written) should say `2026-2027`. Rename or create the real folders at the same
 time, otherwise the report macro will not find its files.
 
-## Tencel is polyester in consumption but cotton in stock
-
-`yarnConsumption.calculateYarnPercentage` counts Tencel in a fabric composition as polyester, but
-`data_from_imp_performance.createUseGroupDic` puts `Tencel Yarn` and `LYOCELL YARN` receipts in the
-cotton group. The need is therefore taken from polyester stock while the received yarn sits in cotton
-stock. The owner confirmed this is not intended and must be fixed, and will decide later which
-group is right.
-
 ## Yarn becomes 0 when a fabric width cannot be worked out
 
 `yarnConsumption.fabricWidthCalculation` shows "Calculation Error" but does not stop when its result

@@ -857,11 +857,12 @@ Private Function calculateYarnPercentage(fabricComposition As Variant) As Object
         "bci", _
         "LINEN", _
         "grs", _
-        "Hemp Yarn"))
+        "Hemp Yarn", _
+        "Tencel", _
+        "Lyocell"))
     
     Set yarnGroup = Application.Run("dictionary_utility_functions.AddKeysWithPrimary", yarnGroup, "polyester", _
         Array("polyester", _
-        "Tencel", _
         "poly", _
         "Viscose", _
         "Rayon"))
