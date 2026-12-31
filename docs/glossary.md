@@ -10,8 +10,9 @@
 | Import Performance | Workbook listing every raw material receipt and its used/balance quantity |
 | UP Issuing Status | Workbook listing the LCs that belong to each UP |
 | PI | Proforma invoice; fabric details come from `PIReport.xlsx`, downloaded from the company's ERP |
-| Bond period | 1 March to end of February. Import Performance and UP Issuing Status cover one bond period |
+| EPZ | Export Processing Zone inside Bangladesh. Supplying fabric to a factory there is a direct export |
+| Bond period | 1 March to the last day of February. Import Performance and UP Issuing Status cover one bond period |
 | Value addition | How much the export value exceeds the raw material value, in %. Shown on the `Note` sheet |
 | Note | Summary sheet of a UP, printed and submitted with it |
 | DEDO | Duty Exemption and Drawback Office, the government office that sets the chemical consumption rates (the "recipe"). The rates are coded in `dedo_consumption.bas` |
-| Deem / Direct | Deemed export / direct export, used in the performance reports. A UP is Direct when its first LC is garments or has an IP or EXP, otherwise Deem |
+| Deem / Direct | Deemed export / direct export (see `docs/business-overview.md`), used in the performance reports. Direct is not only garments: fabric sent abroad or to an EPZ factory also counts. In the code a UP is Direct when its first LC is garments or has an IP or EXP, otherwise Deem |

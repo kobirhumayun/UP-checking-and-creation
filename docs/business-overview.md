@@ -11,8 +11,15 @@ exports. A **UP (Utilization Permission)** is the government permission to use a
 material for stated export LCs. The Customs Bond Commissionerate approves it, and it must be approved
 **before production starts**.
 
-- **Deemed export:** the fabric is sold to garment factories in the country, which export the clothes.
-- **Direct export:** the company also makes garments and exports them itself.
+- **Deemed export:** the fabric is sold to garment factories in Bangladesh outside the EPZs, which export the
+  clothes.
+- **Direct export**, any of these:
+  - the company makes garments itself and exports them;
+  - the fabric is exported straight to a foreign country;
+  - the fabric is supplied to a factory in an EPZ (Export Processing Zone) inside Bangladesh.
+
+Raw material stock is accounted for by **bond period**: 1 March to the last day of February. UP numbers follow
+the calendar year instead, so the two do not start together.
 
 There are close to 1,000 UPs a year (more than 900 in 2026). The number depends on orders.
 
