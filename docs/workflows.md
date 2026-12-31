@@ -50,7 +50,7 @@ message. To redo a UP, create it again from the previous UP and answer No to a c
 | `PIReport.xlsx` | Fabric weight, width, colour, finish, composition, quantity |
 | `json-used-percentage-specific-raw-materials/used-percentage-specific-raw-materials.json` | Percentage of each DEDO rate actually applied (100 = full) |
 | Previous UP file | Clause 8 and 9 comparison, and clause 9 in `updateAfterUpClause8` |
-| `_up-no-and-date.xlsx`, `Import-Export-UP-Performance-Deem-Sample.xlsx`, `...-Direct-Sample.xlsx` | UP dates and templates for the performance reports |
+| `_up-no-and-date.xlsx`, `Import-Export-UP-Performance-Deem-Sample.xlsx`, `...-Direct-Sample.xlsx` | UP dates (the approval dates) and templates for the performance reports |
 
 The previous UP file is found as this UP's number minus one **in the same year**, so the first UP of a
 year has no match and is handled by hand (see `docs/known-issues.md`).

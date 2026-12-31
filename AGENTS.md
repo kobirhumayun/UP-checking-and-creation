@@ -21,6 +21,7 @@ Architecture and business logic live in `docs/`. Read the matching file before y
 
 | Task | Read |
 |---|---|
+| New to the project, or unsure why something matters | `docs/business-overview.md` |
 | Starting or ending a session, or continuing the documentation and refactoring plan | `docs/roadmap.md` |
 | Changing a calculation, a clause or a check | `docs/business-rules.md`, `docs/workflows.md` |
 | Troubleshooting a macro or a source workbook | `docs/workflows.md`, `docs/known-issues.md` |

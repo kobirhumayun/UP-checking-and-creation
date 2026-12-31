@@ -6,6 +6,8 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
 
 | Clause | Content | Source |
 |---|---|---|
+| 1 | UP number | Written when the UP is created |
+| 2 to 5, 10 | Fixed company information, the same in every UP | Copied with the previous UP; no macro reads or writes it |
 | 6 | Buyer information | UP Issuing Status |
 | 7 | LC, value, quantity, UD/IP/EXP | UP Issuing Status |
 | 8 | Raw materials by Bill of Entry/Mushak: received, previously used, used in this UP, balance | Previous UP, Import Performance, consumption |

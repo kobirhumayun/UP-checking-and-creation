@@ -19,6 +19,15 @@ same year. Until this is fixed the user does these steps by hand:
 
 A fix has to find the last UP of the previous year, for example by letting the user select the file.
 
+## An LC split over several UPs is not found
+
+When an LC is split, its row in UP Issuing Status holds several UP numbers in one cell, separated by line
+breaks. `helperFunctionGetData.sourceDataAsDicUpIssuingStatus` needs column 24 to equal the UP number
+exactly, so it skips such a row with no message. Creating and checking both use this function. This comes
+from reading the code and is not tested. Splits are rare and the user handles them by hand, but the format
+also causes trouble in reports. The owner wants a better way to record a split some day; how much of the LC
+belongs to each UP must still be entered by a person.
+
 ## BTB LC value difference is not shown when quantities match
 
 `afterConsumption.createNewUpClause8Information` compares Mushak and LC values only when the quantities
@@ -95,6 +104,12 @@ Wrong or inconsistent, to be fixed:
   known reason. Test on real UPs, then use one consistent limit.
 - **Rows left out:** a previous UP row missing from the new UP passes with a balance of up to about 0.5,
   while creation drops a row only at 0.01 or less. Both must use the same limit.
+
+## No warning for a low value addition
+
+`Note` shows the value addition, but nothing warns when it is low, although a low figure can hold up the UP
+(see `docs/business-overview.md`). The owner would like a warning when a UP is created or checked. It must
+not stop the macro, because the limit is not strict. The limit itself is still to be given by the owner.
 
 ## Report improvements for the refactor
 
