@@ -40,6 +40,13 @@ message. To redo a UP, create it again from the previous UP and answer No to a c
 
 `main.test` is a scratch procedure, not a test suite.
 
+## Several LC amendments in one commercial file
+
+If two rows in UP Issuing Status have the same `CommercialFileNo`, each row gets all PI lines of that file, so
+the quantities do not match and `dealWithYarnConsumption` stops with "May be bellow commercial file include
+multiple LC Amnd". Add an extension to the file number so that each row is unique, and make the same change to
+the matching lines in `PIReport.xlsx`. This comes from the code and its message.
+
 ## Source files
 
 | File | Used for |
@@ -50,7 +57,7 @@ message. To redo a UP, create it again from the previous UP and answer No to a c
 | `PIReport.xlsx` | Fabric weight, width, colour, finish, composition, quantity |
 | `json-used-percentage-specific-raw-materials/used-percentage-specific-raw-materials.json` | Percentage of each DEDO rate actually applied (100 = full) |
 | Previous UP file | Clause 8 and 9 comparison, and clause 9 in `updateAfterUpClause8` |
-| `_up-no-and-date.xlsx`, `Import-Export-UP-Performance-Deem-Sample.xlsx`, `...-Direct-Sample.xlsx` | UP dates and templates for the performance reports |
+| `_up-no-and-date.xlsx`, `Import-Export-UP-Performance-Deem-Sample.xlsx`, `...-Direct-Sample.xlsx` | UP dates (the approval dates) and templates for the performance reports |
 
 The previous UP file is found as this UP's number minus one **in the same year**, so the first UP of a
 year has no match and is handled by hand (see `docs/known-issues.md`).

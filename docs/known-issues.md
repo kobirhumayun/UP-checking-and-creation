@@ -19,6 +19,15 @@ same year. Until this is fixed the user does these steps by hand:
 
 A fix has to find the last UP of the previous year, for example by letting the user select the file.
 
+## An LC split over several UPs is not found
+
+When an LC is split, its row in UP Issuing Status holds several UP numbers in one cell, separated by line
+breaks. `helperFunctionGetData.sourceDataAsDicUpIssuingStatus` needs column 24 to equal the UP number
+exactly, so it skips such a row with no message. Creating and checking both use this function. This comes
+from reading the code and is not tested. Splits are rare and the user handles them by hand, but the format
+also causes trouble in reports. The owner wants a better way to record a split some day; how much of the LC
+belongs to each UP must still be entered by a person.
+
 ## BTB LC value difference is not shown when quantities match
 
 `afterConsumption.createNewUpClause8Information` compares Mushak and LC values only when the quantities
@@ -95,6 +104,22 @@ Wrong or inconsistent, to be fixed:
   known reason. Test on real UPs, then use one consistent limit.
 - **Rows left out:** a previous UP row missing from the new UP passes with a balance of up to about 0.5,
   while creation drops a row only at 0.01 or less. Both must use the same limit.
+
+## Two similar receipts can be read as one
+
+The receipt key uses only the whole-number part of the quantity and value. If one Bill of Entry or Mushak has
+two rows under the same LC with the same whole-number quantity and value,
+`dictionary_utility_functions.CreateMushakOrBillOfEntryDbDict` keeps the first and leaves out the second with
+no message, even if they are different materials. This comes from reading the code. It should be rare, and the
+key is a contract between many modules (`AGENTS.md`, hard rule 5), so fix it only during the refactor.
+
+## No warning for an unusual value addition
+
+`Note` shows the value addition, but nothing warns when it is low, although a low figure can hold up the UP
+(see `docs/business-overview.md`). The owner would like a warning when a UP is created or checked and the figure is
+outside a configurable range, with a lowest and a highest value. It must not stop the macro, because the
+limit is not strict. Keep the range in a setting, not in the code. The first values are still to be given
+by the owner.
 
 ## Report improvements for the refactor
 
