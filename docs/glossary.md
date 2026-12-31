@@ -4,7 +4,7 @@
 |---|---|
 | UP | Utilization Permission, given by the Customs Bond Commissionerate (see `docs/business-overview.md`). Numbered `<no>/<year>`, starting again at `01` each calendar year, e.g. `09/2026`; file `UP-09-2026.xlsx` |
 | LC / MLC / BTB LC (B2B) | Letter of credit / master LC / back-to-back LC |
-| UD, IP, EXP | Export-side documents referenced per LC: Utilization Declaration, Import Permit, export form |
+| UD, IP, EXP | Export-side documents referenced per LC: Utilization Declaration (issued by BGMEA, for deemed exports and for the company's own garments), Import Permit, export form |
 | Bill of Entry | Import document. Its number starts with `C-` in the data |
 | Mushak | Local purchase (VAT) document. "Mushak Pending" = BTB LC quantity with no Mushak yet |
 | Import Performance | Workbook listing every raw material receipt and its used/balance quantity |

@@ -19,6 +19,10 @@ material for stated export LCs. The Customs Bond Commissionerate approves it, an
   - the fabric is supplied to a factory in an EPZ (Export Processing Zone) inside Bangladesh; the LC always
     has both an IP and an EXP.
 
+A UD does **not** tell the two apart. BGMEA issues UDs both to the local factories that buy the fabric
+(deemed) and to the company's own garment factory (direct). That is why own garments are recognised from the
+LC itself, by its garments quantity. Never decide Deem or Direct from the UD.
+
 Raw material stock is accounted for by **bond period**: 1 March to the last day of February. UP numbers follow
 the calendar year instead, so the two do not start together.
 
