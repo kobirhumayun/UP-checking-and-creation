@@ -58,10 +58,8 @@ Read from the code. Items marked **[confirm]** are inferred from the code and no
   to the last line of the file.
 - Yarn percentages are grouped as cotton, polyester or spandex and must total exactly 100, otherwise
   the macro stops. Viscose and rayon count as polyester.
-- Tencel and Lyocell count as cotton, both in fabric compositions (`calculateYarnPercentage`) and in
-  received stock (`data_from_imp_performance.createUseGroupDic`), including the
-  `65% Tencel 35% Cotton Yarn` blend. Keep the two lists in step. A clause 8 row whose cell comment
-  says `polyester` stays in the polyester group, because the comment is read first.
+- Tencel and Lyocell count as cotton, in fabric compositions and in received stock. The code does not
+  follow this yet (see `docs/known-issues.md`).
 - Yarn weight per yard in kg = weight (oz/yd2) x width (inch) / 36 / 16 / 2.2046, written to the
   sheet as formulas. It is multiplied by the yards, then 6% is added. DEDO sets the 6%, and it is the
   same for every fabric until DEDO amends it.
