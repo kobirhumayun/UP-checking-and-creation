@@ -117,4 +117,4 @@ Nothing is half-finished.
 Decisions the owner will give later (details in `docs/known-issues.md`):
 
 - DEDO items that are not counted: coating, ETP and Paper Tube.
-- The value addition below which a warning is wanted.
+- The first lowest and highest values of the value addition warning range.

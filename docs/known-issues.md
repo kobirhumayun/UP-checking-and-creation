@@ -105,11 +105,13 @@ Wrong or inconsistent, to be fixed:
 - **Rows left out:** a previous UP row missing from the new UP passes with a balance of up to about 0.5,
   while creation drops a row only at 0.01 or less. Both must use the same limit.
 
-## No warning for a low value addition
+## No warning for an unusual value addition
 
 `Note` shows the value addition, but nothing warns when it is low, although a low figure can hold up the UP
-(see `docs/business-overview.md`). The owner would like a warning when a UP is created or checked. It must
-not stop the macro, because the limit is not strict. The limit itself is still to be given by the owner.
+(see `docs/business-overview.md`). The owner would like a warning when a UP is created or checked and the figure is
+outside a configurable range, with a lowest and a highest value. It must not stop the macro, because the
+limit is not strict. Keep the range in a setting, not in the code. The first values are still to be given
+by the owner.
 
 ## Report improvements for the refactor
 
