@@ -14,9 +14,10 @@ material for stated export LCs. The Customs Bond Commissionerate approves it, an
 - **Deemed export:** the fabric is sold to garment factories in Bangladesh outside the EPZs, which export the
   clothes.
 - **Direct export**, any of these:
-  - the company makes garments itself and exports them;
-  - the fabric is exported straight to a foreign country;
-  - the fabric is supplied to a factory in an EPZ (Export Processing Zone) inside Bangladesh.
+  - the company makes garments itself; these are always exported abroad;
+  - the fabric is exported straight to a foreign country; the LC always has an EXP but no IP;
+  - the fabric is supplied to a factory in an EPZ (Export Processing Zone) inside Bangladesh; the LC always
+    has both an IP and an EXP.
 
 Raw material stock is accounted for by **bond period**: 1 March to the last day of February. UP numbers follow
 the calendar year instead, so the two do not start together.

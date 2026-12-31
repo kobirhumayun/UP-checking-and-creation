@@ -15,4 +15,4 @@
 | Value addition | How much the export value exceeds the raw material value, in %. Shown on the `Note` sheet |
 | Note | Summary sheet of a UP, printed and submitted with it |
 | DEDO | Duty Exemption and Drawback Office, the government office that sets the chemical consumption rates (the "recipe"). The rates are coded in `dedo_consumption.bas` |
-| Deem / Direct | Deemed export / direct export (see `docs/business-overview.md`), used in the performance reports. Direct is not only garments: fabric sent abroad or to an EPZ factory also counts. In the code a UP is Direct when its first LC is garments or has an IP or EXP, otherwise Deem |
+| Deem / Direct | Deemed export / direct export (see `docs/business-overview.md`), used in the performance reports. Direct is not only garments: fabric sent abroad or to an EPZ factory also counts. A UP is Direct when its first LC is garments or has an IP or EXP, otherwise Deem; the owner confirmed that this covers every direct export |
